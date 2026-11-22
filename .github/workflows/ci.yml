@@ -1,0 +1,37 @@
+name: Python validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install development dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Tests
+        run: python -m pytest -q
+      - name: Lint
+        if: success() || failure()
+        run: python -m ruff check .
+      - name: Formatting
+        if: success() || failure()
+        run: python -m ruff format --check .
+      - name: Types
+        if: success() || failure()
+        run: python -m mypy
+      - name: CLI health
+        if: success() || failure()
+        run: python -m lead_engine health
