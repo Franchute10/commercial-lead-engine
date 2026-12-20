@@ -450,6 +450,20 @@ CLI/export examples, immutable history and acceptance cases. Research-first and 
 never get a fabricated outreach draft; `--force` cannot bypass their eligibility or cooldowns.
 
 
+## Synthetic message panel (opt-in)
+
+Compare outreach wording with 24 fictional MYPE personas before any real contact. Synthetic signal
+only, never lead evidence. The Claude mode is opt-in (`pip install -e ".[panel]"`), uses Claude
+Haiku 5.5 and refuses to run past a USD 0.50 monthly cap; `--offline` is free. See
+[synthetic panel](docs/synthetic-panel.md).
+
+```powershell
+python -m lead_engine panel run --offline --message "Hola, ..." --message "Buenas tardes, ..."
+python -m lead_engine panel run --message-file pilot_local/v1.txt --message-file pilot_local/v2.txt --out pilot_local/panel.md
+python -m lead_engine panel spend
+```
+
+
 ## Real-world pilot readiness
 
 The existing workflow can now be validated against Frank's judgment without tuning rules or adding

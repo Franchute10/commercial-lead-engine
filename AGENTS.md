@@ -1,6 +1,7 @@
 # Repository rules
 
-- Keep this foundation local-first; no paid service or API key is required.
+- Keep this foundation local-first; no paid service or API key is required. The only opt-in
+  exception is the synthetic panel's Claude mode (`[panel]` extra), capped at USD 0.50/month.
 - Domain imports neither application nor infrastructure. Application depends on domain ports.
 - Integrate external sources through typed interfaces; preserve source URLs, timestamps and evidence.
 - Deduplicate companies by a stable identity before persistence; never silently merge uncertain matches.
