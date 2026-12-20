@@ -12,6 +12,7 @@ dependencies = ["SQLAlchemy>=2.0,<3", "pydantic>=2.10,<3", "typer>=0.15,<1", "al
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1", "mypy>=1.14,<2"]
+panel = ["anthropic>=2,<3"]
 
 [project.scripts]
 lead-engine = "lead_engine.cli.main:app"
@@ -34,6 +35,10 @@ select = ["E", "F", "I", "UP", "B"]
 python_version = "3.12"
 strict = true
 files = ["src", "tests", "examples"]
+
+[[tool.mypy.overrides]]
+module = ["anthropic", "anthropic.*"]
+ignore_missing_imports = true
 
 [tool.setuptools.package-data]
 lead_engine = ["infrastructure/migrations/script.py.mako"]
